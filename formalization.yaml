@@ -1,0 +1,125 @@
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 633: Every Triangle Is n²-Cuttable into Congruent Triangles"
+  description: >-
+    Standalone Lean 4 / Mathlib formalization of `Erdos633.IsCuttable.sq` from
+    `FormalConjectures/ErdosProblems/633.lean` in `google-deepmind/formal-conjectures`:
+    every non-degenerate Euclidean triangle T in ℝ² can be decomposed into n²
+    mutually congruent triangles with pairwise disjoint open interiors whose
+    closed interiors cover T.closedInterior, for every nonzero natural number n.
+  authors:
+    - "Alp Albayrak"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Alp Albayrak"
+
+classification:
+  arxiv: ["math.MG"]
+  msc2020: ["52C20", "51M20"]
+
+sources:
+  - title: "Erdős Problem #633"
+    id: "https://www.erdosproblems.com/633"
+    type: "other"
+    relationship: "background"
+    license: "unknown"
+    author_endorsement: "n/a"
+    note: >-
+      Problem page for Erdős Problem 633 (posed by Soifer, asking whether every
+      triangle can only be cut into finitely many congruent triangles, with the
+      classical baseline that every triangle is n²-cuttable for all n ≥ 1).
+  - title: "Cutting triangles into congruent triangles"
+    authors:
+      - "Alexander Soifer"
+    id: "https://doi.org/10.1007/978-0-387-75471-0"
+    type: "book"
+    location: "How Does One Cut a Triangle?, 2nd ed., Springer (2009)"
+    relationship: "formalizes"
+    license: "unknown"
+    author_endorsement: "n/a"
+    note: >-
+      Standard reference for the n² congruent-subtriangle grid dissection
+      underlying `Erdos633.IsCuttable.sq`.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/2c24ebe7eb2a79b47f9ffcab618cd611c2bc1ea6/FormalConjectures/ErdosProblems/633.lean"
+    relationship: "builds-on"
+    note: >-
+      Verbatim source (Apache-2.0) of `Erdos633.IsCuttable` and the target
+      statement `Erdos633.IsCuttable.sq` (which has a `sorry` body upstream).
+
+status:
+  scope: >-
+    Proved: `Erdos633.IsCuttable.sq (hn : n ≠ 0) : IsCuttable (n ^ 2) T`.
+    Not formalized here: the open conjecture `erdos_633` and the similarity
+    variant `IsSimiliCuttable` from the same upstream file.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos633.IsCuttable.sq"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini (Google)", "Claude (Anthropic)"]
+      framework: "AlpLab Cloud Agent Hub"
+      tool_setup: >-
+        AI agents wrote the Lean 4 proof against Mathlib using the Lean module
+        system on Lean v4.37.0-rc1 with narrow Mathlib imports, and verified
+        Solution against Challenge with `lake comparator` across Lean's default
+        kernel, NanoDa and con-ron. No human edited the Lean source.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "0 USD (subscription-based usage)"
+        hardware: "one cloud virtual machine, used for compilation"
+      prompting_notes: >-
+        The human maintainer asked the agents to formalize unproved lemmas and
+        solved statements from google-deepmind/formal-conjectures with exact
+        upstream statement fidelity.
+  spend_usd: "0 USD (subscription-based usage)"
+  notes: >-
+    Produced by AI agents and mechanically checked by Lean, NanoDa and con-ron.
+    The human maintainer directed the work and is responsible for this
+    repository, but has not reviewed the Lean proof line by line.
+
+fidelity:
+  divergences: >-
+    Challenge.lean reproduces `Erdos633.IsCuttable` and `Erdos633.IsCuttable.sq`
+    character-for-character from FormalConjectures/ErdosProblems/633.lean at
+    commit 2c24ebe7eb2a79b47f9ffcab618cd611c2bc1ea6, importing only the two
+    required Mathlib modules (`Mathlib.Geometry.Euclidean.Similarity` and
+    `Mathlib.Topology.MetricSpace.Congruence`) instead of `FormalConjecturesUtil`.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Statements compared with the upstream file by exact match. `lake comparator`
+    from Lean v4.37.0-rc1 accepted Solution against Challenge with Lean's
+    default kernel, NanoDa and con-ron (`con-ron: accepted 19318 declarations`),
+    permitting only propext, Classical.choice and Quot.sound. No human
+    line-by-line proof review has been performed.
+
+alignment:
+  namespaces:
+    - "Erdos633"
+  statements:
+    - source: "FormalConjectures/ErdosProblems/633.lean (`Erdos633.IsCuttable.sq`)"
+      lean: "Erdos633.IsCuttable.sq"
+      module: "Solution"
+      status: "proved"
+      note: "Statement and definition `IsCuttable` identical to formal-conjectures."
+
+acknowledgements: >-
+  Mathlib; Alexander Soifer; google-deepmind/formal-conjectures for the target
+  statement and definition.
